@@ -16,3 +16,4 @@ target.addEventListener("pointerdown", () => {
   scoreEl.textContent = String(score);
   moveTarget();
 });
+window.addEventListener("resize", moveTarget);
