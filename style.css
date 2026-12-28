@@ -38,6 +38,6 @@ body {
   color: #052e16;
   font-weight: 700;
   touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
 }
-user-select: none;
--webkit-user-select: none;
