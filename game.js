@@ -1,19 +1,8 @@
-const arena = document.getElementById("arena");
-const target = document.getElementById("target");
-const scoreEl = document.getElementById("score");
-
-let score = 0;
-
-function moveTarget() {
+function keepInside() {
   const maxX = arena.clientWidth - target.offsetWidth;
   const maxY = arena.clientHeight - target.offsetHeight;
-  target.style.left = `${Math.max(0, Math.random() * maxX)}px`;
-  target.style.top = `${Math.max(0, Math.random() * maxY)}px`;
+  target.style.left = `${Math.max(0, Math.min(target.offsetLeft, maxX))}px`;
+  target.style.top = `${Math.max(0, Math.min(target.offsetTop, maxY))}px`;
 }
 
-target.addEventListener("pointerdown", () => {
-  score += 1;
-  scoreEl.textContent = String(score);
-  moveTarget();
-});
-window.addEventListener("resize", moveTarget);
+window.addEventListener("resize", keepInside);
