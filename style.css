@@ -39,3 +39,5 @@ body {
   font-weight: 700;
   touch-action: manipulation;
 }
+user-select: none;
+-webkit-user-select: none;
